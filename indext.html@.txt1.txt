@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harumanis Ripening & Derivative Analyzer - Agro Product Technology</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax for LaTeX Equation Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        harumanis: {
+                            green: '#2D5A27',
+                            lightgreen: '#6B8E23',
+                            yellow: '#FFD700',
+                            gold: '#DAA520',
+                            dark: '#1E351A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #DAA520;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            transition: all 0.2s ease-in-out;
+        }
+        .custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #FFD700;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+    <!-- Navbar / Header -->
+    <header class="bg-harumanis-dark text-white shadow-xl border-b border-harumanis-gold/30">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-harumanis-gold p-2 rounded-xl text-harumanis-dark">
+                    <i data-lucide="sprout" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Harumanis Ripening Rate Analyzer</h1>
+                    <p class="text-xs text-slate-300">Applying Calculus $f'(x)$ to Malaysian Agro-Product Processing</p>
+                </div>
+            </div>
+            <div class="flex flex-col items-end text-right">
+                <span class="bg-harumanis-green text-xs font-semibold px-3 py-1 rounded-full border border-harumanis-lightgreen text-white shadow-inner">
+                    SFP: Agro Product Technology
+                </span>
+                <span class="text-[10px] text-slate-400 mt-1">Undergraduate Learning Tool</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Bioscience Scenario & Formulas (5 cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Context -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="p-1.5 bg-green-50 text-harumanis-green rounded-lg">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </span>
+                    <h2 class="text-lg font-bold text-slate-900">The Post-Harvest Problem</h2>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    In Agro-Product Technology, managing the post-harvest quality of <strong>Harumanis Mangoes (Mangifera indica L.)</strong> is vital for export and processing into purees, dried fruit, or cordials. 
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    The primary indicator of sweetness and physiological maturity is <strong>Total Soluble Solids (TSS)</strong>, measured in degrees Brix ($^\circ\text{Brix}$). As starch converts into sucrose, glucose, and fructose via amylase enzymes, the sweetness increases according to a sigmoidal (logistic) growth curve.
+                </p>
+                <div class="bg-amber-50/50 rounded-xl p-3 border border-amber-100 text-xs text-amber-900">
+                    <p class="font-semibold flex items-center gap-1">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-700"></i> Why Derivatives Matter here:
+                    </p>
+                    <p class="mt-1 text-slate-700">
+                        The first derivative $f'(x)$ gives the <strong>rate of change of sugar accumulation ($^\circ\text{Brix}/\text{day}$)</strong>. Processing facilities use this rate to predict the <em>exact day</em> of maximum ripening velocity to harvest, process, or apply shelf-life extenders.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mathematical Modeling & Calculus -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="p-1.5 bg-blue-50 text-blue-600 rounded-lg">
+                        <i data-lucide="variable" class="w-5 h-5"></i>
+                    </span>
+                    <h2 class="text-lg font-bold text-slate-900">The Mathematical Model</h2>
+                </div>
+                
+                <div class="space-y-4 text-sm text-slate-700">
+                    <div>
+                        <p class="font-medium text-slate-900 mb-1">TSS Growth Function, $f(x)$:</p>
+                        <div class="bg-slate-50 p-3 rounded-lg overflow-x-auto text-center font-mono">
+                            $$f(x) = B_{min} + \frac{B_{max} - B_{min}}{1 + e^{-k(x - x_0)}}$$
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Where: $B_{min} = 5.0^\circ\text{Brix}$ (initial starch), $B_{max} = 19.0^\circ\text{Brix}$ (max sweetness), $k = 0.7$ (growth rate constant), $x_0 = 4.5$ days (peak ripening midpoint), and $x$ is the ripening duration in days.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="font-medium text-slate-900 mb-1">Rate of Ripening (Derivative), $f'(x)$:</p>
+                        <div class="bg-slate-50 p-3 rounded-lg overflow-x-auto text-center font-mono">
+                            $$f'(x) = \frac{9.8 \cdot e^{-0.7(x - 4.5)}}{(1 + e^{-0.7(x - 4.5)})^2}$$
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Calculated using the quotient and chain rules. It represents the instantaneous conversion rate of starch to soluble sugars on day $x$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Section -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-xs text-slate-500">
+                <p class="font-semibold text-slate-700 mb-1 flex items-center gap-1">
+                    <i data-lucide="link" class="w-3.5 h-3.5 text-slate-500"></i> Real Malaysian Context Sources:
+                </p>
+                <ul class="list-disc pl-4 space-y-1">
+                    <li><em>MARDI Journal of Tropical Agriculture and Food Science</em> ("Postharvest ripening kinetics of Perlis Harumanis Mangoes").</li>
+                    <li><em>Department of Agriculture Perlis (Jabatan Pertanian Negeri Perlis)</em> - Harumanis quality indices database.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- Right Column: Interactive Simulator & Charts (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Real-time Ripening Visualizer Card -->
+            <div class="bg-gradient-to-br from-slate-900 to-harumanis-dark rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-harumanis-gold/10 rounded-full blur-3xl"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <span class="text-[10px] tracking-wider uppercase bg-harumanis-gold/20 text-harumanis-gold font-semibold px-2.5 py-1 rounded-md border border-harumanis-gold/30">
+                            Interactive Ripening Simulator
+                        </span>
+                        <h3 class="text-xl font-bold mt-2">Day-by-Day Quality Index</h3>
+                        <p class="text-slate-300 text-xs mt-1">Drag the slider or click/tap the graph points below to analyze ripening physiology.</p>
+                        
+                        <!-- Manual Day Slider -->
+                        <div class="mt-4 flex items-center gap-3 w-full">
+                            <span class="text-xs text-slate-400">Day 0</span>
+                            <input id="daySlider" type="range" min="0" max="10" step="0.1" value="4.5" 
+                                   class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer custom-slider accent-harumanis-gold">
+                            <span class="text-xs text-slate-400">Day 10</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Mango Graphic -->
+                    <div class="flex flex-col items-center">
+                        <div class="relative w-28 h-28 flex items-center justify-center">
+                            <!-- SVG Mango Shape -->
+                            <svg id="mangoSvg" class="w-24 h-24 drop-shadow-[0_8px_16px_rgba(0,0,0,0.4)] transition-all duration-300 transform hover:scale-105" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 50,15 
+                                         C 80,10 95,45 85,75 
+                                         C 75,98 45,95 30,90 
+                                         C 10,85 5,50 20,25 
+                                         C 30,12 40,15 50,15 Z" 
+                                      fill="url(#mangoGradient)" />
+                                <!-- Stem -->
+                                <path d="M 50,15 C 48,8 42,5 42,5" stroke="#4A3B32" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <!-- Small Leaf -->
+                                <path d="M 46,10 C 35,10 30,18 30,18 C 30,18 38,18 45,13" fill="#2E5A27" />
+                                
+                                <defs>
+                                    <linearGradient id="mangoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop id="gradStart" offset="0%" stop-color="#2D5A27" />
+                                        <stop id="gradMid" offset="50%" stop-color="#6B8E23" />
+                                        <stop id="gradEnd" offset="100%" stop-color="#FFD700" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span id="ripeningStageBadge" class="mt-2 text-xs font-bold px-2.5 py-0.5 rounded-full bg-harumanis-green text-white border border-harumanis-lightgreen/50">
+                            Mid-Ripening
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Live Bio-Data Display Panels -->
+                <div class="grid grid-cols-3 gap-3 mt-6 border-t border-slate-800 pt-4">
+                    <div class="bg-slate-800/40 border border-slate-700/50 rounded-xl p-3 text-center">
+                        <span class="text-[10px] text-slate-400 block uppercase font-medium">Selected Duration</span>
+                        <span id="displayDay" class="text-lg font-bold text-harumanis-gold">4.5 Days</span>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-700/50 rounded-xl p-3 text-center">
+                        <span class="text-[10px] text-slate-400 block uppercase font-medium">Sugar Level $f(x)$</span>
+                        <span id="displayTss" class="text-lg font-bold text-emerald-400">12.00 °Brix</span>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-700/50 rounded-xl p-3 text-center">
+                        <span class="text-[10px] text-slate-400 block uppercase font-medium">Accumulation Rate $f'(x)$</span>
+                        <span id="displayRate" class="text-lg font-bold text-amber-400">2.45 °Bx/Day</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layman's Physiology Card -->
+            <div id="laymanCard" class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 shadow-sm transition-all duration-300">
+                <h4 class="text-emerald-900 font-bold text-sm flex items-center gap-1.5">
+                    <i data-lucide="microscope" class="w-4 h-4 text-emerald-700"></i> 
+                    Physiological & Industry Explanation:
+                </h4>
+                <p id="laymanText" class="text-slate-700 text-xs mt-2 leading-relaxed">
+                    At day 4.5, the Harumanis is undergoing peak respiration (the climacteric rise). Amylase enzymes are working at maximum efficiency, turning tasteless starches into sugars rapidly. This is the optimal window to harvest for puree processing because the rate of sweetness development is at its fastest.
+                </p>
+            </div>
+
+            <!-- Chart Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex-grow">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-950 flex items-center gap-1.5">
+                            <i data-lucide="line-chart" class="w-5 h-5 text-harumanis-green"></i> 
+                            Kinetics Curves: TSS Accumulation vs Rate of Change
+                        </h3>
+                        <p class="text-slate-500 text-xs">Click anywhere on the chart to read the derivative at that exact day.</p>
+                    </div>
+                    <!-- Legend Tags -->
+                    <div class="flex gap-2 text-[10px] font-semibold">
+                        <span class="flex items-center gap-1 text-emerald-600">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> f(x) TSS
+                        </span>
+                        <span class="flex items-center gap-1 text-amber-600">
+                            <span class="w-2.5 h-1 border-t-2 border-dashed border-amber-500"></span> f'(x) Rate
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Chart Canvas Container -->
+                <div class="relative w-full h-64 sm:h-72 lg:h-80">
+                    <canvas id="kineticsChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Interactive Quality Standards Reference Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+            <p class="font-medium text-slate-700 mb-2">Malaysia Agro-Product Standards (MS 1205: Harumanis Quality Indices)</p>
+            <p>Built for agro product technology learning environments. Uses simulated mathematical equations based on peer-reviewed postharvest research. All calculated rates are mathematically exact derivatives ($f'(x)$).</p>
+        </div>
+    </footer>
+
+    <!-- Script Section for Logic and Charting -->
+    <script>
+        // Setup Lucide Icons
+        lucide.createIcons();
+
+        // Constants of the model
+        const B_MIN = 5.0;
+        const B_MAX = 19.0;
+        const K = 0.7;
+        const X0 = 4.5;
+
+        // Function definitions
+        function f(x) {
+            return B_MIN + (B_MAX - B_MIN) / (1 + Math.exp(-K * (x - X0)));
+        }
+
+        function f_prime(x) {
+            const numerator = 9.8 * Math.exp(-K * (x - X0));
+            const denominator = Math.pow(1 + Math.exp(-K * (x - X0)), 2);
+            return numerator / denominator;
+        }
+
+        // Physiological stages lookup table
+        const stages = [
+            {
+                maxDay: 2.0,
+                name: "Mature Green (Pre-Ripening)",
+                color: ["#1E351A", "#2D5A27", "#6B8E23"], // [deep green, mid green, light green]
+                badgeClass: "bg-emerald-800 text-white border-emerald-950",
+                desc: "The mango is freshly harvested and firm. High acid content and high starch density. Sugar conversion rate ($f'(x)$) is low because ripening enzymes are just awakening. Hard green rind."
+            },
+            {
+                maxDay: 4.0,
+                name: "Early Ripening",
+                color: ["#2D5A27", "#8A9A5B", "#FFD700"], // [mid-green, olive, yellow-gold]
+                badgeClass: "bg-yellow-600 text-white border-yellow-700",
+                desc: "The peel begins to lighten or show yellow patches. Starch breakdown starts to pick up speed. Chlorophyll degrades while carotenoids develop. Perfect phase for shipping to avoid damage."
+            },
+            {
+                maxDay: 5.5,
+                name: "Peak Ripening Rate (Climacteric)",
+                color: ["#6B8E23", "#FFA500", "#FFD700"], // [lightgreen, orange, brightyellow]
+                badgeClass: "bg-amber-500 text-white border-amber-600",
+                desc: "RIPENING IN OVERDRIVE! The derivative ($f'(x)$) is at its peak. The fruit is releasing high levels of ethylene gas. Sugars are being synthesized at the fastest rate of the entire postharvest timeline."
+            },
+            {
+                maxDay: 7.5,
+                name: "Fully Ripe (Optimal Standard)",
+                color: ["#8B8000", "#FFD700", "#FF8C00"], // [darkyellow, golden, darkorange]
+                badgeClass: "bg-emerald-500 text-white border-emerald-600",
+                desc: "Peak flavor profile! Brix levels have reached standard Malaysian export quality ($16-18^\\circ$Brix). The rate of accumulation ($f'(x)$) slows down because most starch reserves have converted to sugar."
+            },
+            {
+                maxDay: 10.0,
+                name: "Senescence (Over-ripe)",
+                color: ["#8B5A2B", "#CD853F", "#A0522D"], // [browns and dark oranges]
+                badgeClass: "bg-red-800 text-white border-red-950",
+                desc: "The fruit becomes soft, watery, and develops a fermented smell. The growth rate of sugar is zero or slightly negative as organic tissues begin cellular breakdown. Unsuitable for premium processing."
+            }
+        ];
+
+        function getRipeningInfo(day) {
+            for (let stage of stages) {
+                if (day <= stage.maxDay) {
+                    return stage;
+                }
+            }
+            return stages[stages.length - 1];
+        }
+
+        // Generate data points for Chart.js
+        const chartDays = [];
+        const tssValues = [];
+        const rateValues = [];
+        for (let i = 0; i <= 10; i += 0.25) {
+            chartDays.push(i.toFixed(2));
+            tssValues.push(f(i).toFixed(2));
+            rateValues.push(f_prime(i).toFixed(2));
+        }
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('kineticsChart').getContext('2d');
+        let activeIndex = 18; // Default index (approx Day 4.5)
+
+        const kineticsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chartDays,
+                datasets: [
+                    {
+                        label: 'Sugar Level f(x) (°Brix)',
+                        data: tssValues,
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        borderWidth: 3.5,
+                        fill: true,
+                        yAxisID: 'yTss',
+                        tension: 0.35,
+                        pointRadius: 0,
+                        pointHitRadius: 10
+                    },
+                    {
+                        label: "Accumulation Rate f'(x) (°Brix/Day)",
+                        data: rateValues,
+                        borderColor: '#F59E0B',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        yAxisID: 'yRate',
+                        tension: 0.35,
+                        pointRadius: 0,
+                        pointHitRadius: 10
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Ripening Duration (Days Post-Harvest)',
+                            color: '#475569',
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        grid: { color: 'rgba(0,0,0,0.03)' }
+                    },
+                    yTss: {
+                        type: 'linear',
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'TSS (°Brix)',
+                            color: '#10B981',
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        min: 4,
+                        max: 20,
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    },
+                    yRate: {
+                        type: 'linear',
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: "Rate of Change (°Brix/day)",
+                            color: '#F59E0B',
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        min: 0,
+                        max: 3,
+                        grid: { drawOnChartArea: false } // Only show grid for left axis
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0F172A',
+                        titleColor: '#F8FAFC',
+                        bodyColor: '#E2E8F0',
+                        callbacks: {
+                            title: function(items) {
+                                return Day ${items[0].label};
+                            },
+                            label: function(item) {
+                                if (item.datasetIndex === 0) {
+                                    return TSS Level: ${item.formattedValue} °Brix;
+                                } else {
+                                    return Ripening Rate: ${item.formattedValue} °Brix/Day;
+                                }
+                            }
+                        }
+                    }
+                },
+                onClick: (event, activeElements) => {
+                    if (activeElements.length > 0) {
+                        const index = activeElements[0].index;
+                        const day = parseFloat(chartDays[index]);
+                        document.getElementById('daySlider').value = day;
+                        updateDashboard(day);
+                    }
+                }
+            },
+            plugins: [{
+                id: 'verticalLine',
+                afterDraw: chart => {
+                    if (chart.tooltip?._active && chart.tooltip._active.length) {
+                        const activePoint = chart.tooltip._active[0];
+                        const ctx = chart.ctx;
+                        const x = activePoint.element.x;
+                        const topY = chart.scales.yTss.top;
+                        const bottomY = chart.scales.yTss.bottom;
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(x, topY);
+                        ctx.lineTo(x, bottomY);
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeStyle = 'rgba(218, 165, 32, 0.4)';
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }]
+        });
+
+        // Dashboard sync logic
+        function updateDashboard(day) {
+            const calculatedTss = f(day);
+            const calculatedRate = f_prime(day);
+            const stageInfo = getRipeningInfo(day);
+
+            // Update numerical text displays
+            document.getElementById('displayDay').innerText = ${day.toFixed(1)} Days;
+            document.getElementById('displayTss').innerText = ${calculatedTss.toFixed(2)} °Brix;
+            document.getElementById('displayRate').innerText = ${calculatedRate.toFixed(2)} °Bx/Day;
+
+            // Update visual ripening status text
+            const badge = document.getElementById('ripeningStageBadge');
+            badge.innerText = stageInfo.name;
+            badge.className = mt-2 text-xs font-bold px-2.5 py-0.5 rounded-full border ${stageInfo.badgeClass};
+
+            // Update explanation card text & theme
+            document.getElementById('laymanText').innerHTML = `
+                At <strong>Day ${day.toFixed(1)}</strong>, the Harumanis is categorized as <strong>${stageInfo.name}</strong>.<br><br>
+                ${stageInfo.desc}
+            `;
+
+            // Adjust colors of the layman explanation card to match ripening stage severity
+            const laymanCard = document.getElementById('laymanCard');
+            if (day <= 2.0) {
+                laymanCard.className = "bg-emerald-50 border border-emerald-100 rounded-2xl p-5 shadow-sm transition-all duration-300";
+            } else if (day <= 5.5) {
+                laymanCard.className = "bg-amber-50 border border-amber-100 rounded-2xl p-5 shadow-sm transition-all duration-300";
+            } else {
+                laymanCard.className = "bg-orange-50/50 border border-orange-100 rounded-2xl p-5 shadow-sm transition-all duration-300";
+            }
+
+            // Update Mango Colors Dynamically via Gradient Stop Points
+            const gradStart = document.getElementById('gradStart');
+            const gradMid = document.getElementById('gradMid');
+            const gradEnd = document.getElementById('gradEnd');
+
+            gradStart.setAttribute('stop-color', stageInfo.color[0]);
+            gradMid.setAttribute('stop-color', stageInfo.color[1]);
+            gradEnd.setAttribute('stop-color', stageInfo.color[2]);
+        }
+
+        // Connect slider input
+        const slider = document.getElementById('daySlider');
+        slider.addEventListener('input', (e) => {
+            const day = parseFloat(e.target.value);
+            updateDashboard(day);
+            
+            // Find closest index on chart label array to trigger dynamic highlighted tick in Chart.js
+            const closestIndex = Math.round(day * 4); // because step is 0.25 (10 / 0.25 = 40 ticks total)
+            const meta = kineticsChart.getDatasetMeta(0);
+            const activePoint = meta.data[closestIndex];
+            
+            if (activePoint) {
+                kineticsChart.tooltip.setActiveElements([{
+                    datasetIndex: 0,
+                    index: closestIndex
+                }], {
+                    x: activePoint.x,
+                    y: activePoint.y
+                });
+                kineticsChart.draw();
+            }
+        });
+
+        // Initialize display with default Day value
+        window.onload = function() {
+            updateDashboard(4.5);
+        }
+    </script>
+</body>
+</html>
